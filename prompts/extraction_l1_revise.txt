@@ -1,0 +1,1 @@
+Produce a corrected JSON object that fixes the issues you just listed and conforms to the schema. Output only the JSON object.

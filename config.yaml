@@ -1,0 +1,71 @@
+# Single source of truth for the experiment. Every run snapshots a copy of this file.
+
+ollama:
+  base_url: "http://localhost:11434"   # native API; /api/chat exposes prompt_eval_count/eval_count
+  request_timeout_s: 300
+  max_retries: 3
+  retry_backoff_s: 2.0
+
+decoding:
+  temperature: 0.7
+  top_p: 0.9
+  top_k: 40
+  num_ctx: 4096
+  greedy_temperature: 0.0    # used only for the P greedy reference point
+
+budgets:
+  K1: 2        # L1 self-refine rounds (each round = critique + revise)
+  K2: 3        # L2 verifier-loop rounds (each round = one revise)
+  M: 5         # best-of-N pool size; yields pass@1..M curves
+  exec_timeout_s: 10
+  exec_mem_mb: 2048
+  max_feedback_chars: 1200   # cap on verifier feedback fed back into the model
+
+context:
+  # Bound accumulated loop context. Keep system+task always; drop oldest refinement
+  # rounds first when the estimated prompt would exceed the window.
+  chars_per_token_estimate: 3.6
+  reserve_completion_tokens: 768
+
+seeds:
+  experiment_seeds: [0, 1, 2, 3, 4]   # R=5 seeds per cell
+  test_split_seed: 7              # partitions code asserts into loop-set / held-out
+  held_out_fraction: 0.3          # fraction of asserts reserved for grading
+
+models:
+  - name: "qwen2.5:3b"
+    role: small
+    tasks: [humaneval, gsm8k, extraction]
+  - name: "qwen2.5:7b"
+    role: mid
+    tasks: [humaneval, gsm8k, extraction]
+  - name: "qwen2.5-coder:7b"
+    role: code
+    tasks: [humaneval]
+    optional: true
+
+tasks:
+  humaneval:
+    enabled: true
+    test_size: all          # all 164 problems
+    dev_dataset: mbpp       # prompts tuned on a different dataset; humaneval test untouched
+  gsm8k:
+    enabled: true
+    test_size: 300
+    test_sample_seed: 12345
+  extraction:
+    enabled: true           # contamination-free synthetic task
+    test_size: 150
+    dev_size: 50
+    gen_seed: 4242
+
+strategies: [P, L1, L2, N]
+
+failure_analysis:
+  sample_n: 30
+
+paths:
+  data_dir: "data"
+  runs_dir: "runs"
+  prompts_dir: "prompts"
+  reports_dir: "reports"

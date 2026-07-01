@@ -1,0 +1,4 @@
+Schema validation of your JSON reported these errors:
+<<FEEDBACK>>
+
+Produce a corrected JSON object that conforms to the schema. Output only the JSON object.

@@ -1,0 +1,7 @@
+Extract the requested fields from the document into a single JSON object that conforms to the schema. Output only the JSON object, with no commentary and no code fence.
+
+JSON schema:
+<<SCHEMA>>
+
+Document:
+<<DOCUMENT>>

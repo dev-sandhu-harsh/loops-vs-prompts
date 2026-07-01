@@ -1,0 +1,3 @@
+Re-examine the reasoning and arithmetic in your solution above for mistakes. Do not assume it is right. If you are confident it is fully correct, reply with exactly:
+NO ISSUES FOUND
+Otherwise describe the specific mistakes you find.

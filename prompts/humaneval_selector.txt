@@ -1,0 +1,10 @@
+The following are candidate solutions to the same programming task. Pick the single one most likely to be fully correct.
+
+Task:
+<<PROMPT>>
+
+<<CANDIDATES>>
+
+Respond with exactly one line:
+CHOICE: <index>
+where <index> is the number of the best candidate.

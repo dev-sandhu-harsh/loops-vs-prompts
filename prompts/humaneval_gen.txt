@@ -1,0 +1,11 @@
+Complete the following Python function. Return the full function, including its signature, with a correct and efficient implementation that handles edge cases.
+
+<<PROMPT>>
+
+In one or two sentences, note any tricky cases, then give the complete function inside a single fenced block:
+
+```python
+# full function here
+```
+
+Output nothing after the code block.

@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Datasets — fetched via fetch_data.py (not redistributed here)
+data/
+
+# Raw run outputs — large; regenerate with batch.py. Aggregated results live in reports/.
+runs/
+
+# Dry-run and scratch artifacts
+runs_dry/
+reports_dry/
+RESULTS_dry.md
+
+# Logs
+*.log
+
+# Editor / tooling local config
+.vscode/
+.idea/
+
+# OS
+.DS_Store
